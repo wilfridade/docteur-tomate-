@@ -5,7 +5,7 @@ on:
     inputs:
       per_class:
         description: "Nombre maximum de photos par maladie"
-        default: "700"
+        default: "1000"
 
 permissions:
   contents: write
@@ -22,7 +22,7 @@ jobs:
           python-version: "3.11"
 
       - name: Installer TensorFlow
-        run: pip install tensorflow-cpu==2.16.2 pillow numpy
+        run: pip install tensorflow-cpu==2.16.2 keras==3.3.3 "numpy<2" pillow
 
       - name: Telecharger les photos PlantVillage (tomate uniquement)
         run: |
@@ -44,7 +44,7 @@ jobs:
           fi
 
       - name: Entrainer
-        run: python training/train.py --data pv/raw/color --out sortie --per-class ${{ github.event.inputs.per_class || '700' }}
+        run: python training/train.py --data pv/raw/color --out sortie --per-class ${{ github.event.inputs.per_class || '1000' }}
 
       - uses: actions/upload-artifact@v4
         if: always()
