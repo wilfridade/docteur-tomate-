@@ -1,0 +1,221 @@
+{
+  "Tomato___Bacterial_spot": {
+    "nom": "Gale bactérienne (taches bactériennes)",
+    "type": "Bactérie (Xanthomonas)",
+    "gravite": "moyenne",
+    "symptomes": "Petites taches sombres et graisseuses sur les feuilles, souvent entourées d'un halo jaune. Les feuilles jaunissent et tombent. Sur les fruits, petites croûtes brunes en relief.",
+    "urgence": "Enlever et brûler les feuilles tachées. Ne plus travailler dans le champ quand les plants sont mouillés.",
+    "bio": [
+      "Retirer les feuilles et fruits atteints, les brûler ou les enterrer loin du champ",
+      "Arroser au pied, jamais sur les feuilles",
+      "Pailler le sol pour éviter les éclaboussures de terre"
+    ],
+    "chimique": [
+      "Produit à base de cuivre (hydroxyde ou oxychlorure de cuivre), en préventif après les pluies",
+      "Cuivre associé au mancozèbe pour renforcer l'effet"
+    ],
+    "prevention": [
+      "Utiliser des semences saines et certifiées",
+      "Rotation : pas de tomate, piment, poivron ou aubergine au même endroit pendant 2 ans",
+      "Désinfecter les outils",
+      "Bien espacer les plants pour que les feuilles sèchent vite"
+    ]
+  },
+  "Tomato___Early_blight": {
+    "nom": "Alternariose",
+    "type": "Champignon (Alternaria solani)",
+    "gravite": "moyenne",
+    "symptomes": "Taches brunes avec des cercles l'un dans l'autre, comme une cible, d'abord sur les vieilles feuilles du bas. La feuille jaunit autour des taches puis sèche. Le collet et les fruits peuvent aussi noircir près de la queue.",
+    "urgence": "Couper les feuilles basses tachées et traiter rapidement avant que la maladie monte.",
+    "bio": [
+      "Enlever les feuilles du bas jusqu'à 30 cm du sol",
+      "Pailler le sol (paille, herbes sèches)",
+      "Pulvériser un extrait de neem ou de feuilles de papayer en préventif",
+      "Apporter du compost pour renforcer les plants"
+    ],
+    "chimique": [
+      "Mancozèbe",
+      "Chlorothalonil",
+      "Produit à base de cuivre",
+      "Alterner les produits pour éviter les résistances"
+    ],
+    "prevention": [
+      "Rotation des cultures sur 2 à 3 ans",
+      "Arroser le matin, au pied",
+      "Détruire les résidus de culture après la récolte",
+      "Bonne fumure : les plants affaiblis sont plus touchés"
+    ]
+  },
+  "Tomato___Late_blight": {
+    "nom": "Mildiou",
+    "type": "Champignon (Phytophthora infestans)",
+    "gravite": "élevée",
+    "symptomes": "Grandes taches brun-vert d'aspect huileux sur les feuilles, avec un duvet blanc en dessous par temps humide. Les tiges noircissent. Les fruits deviennent bruns, durs et marbrés.",
+    "urgence": "Maladie très rapide : peut détruire le champ en une semaine par temps humide. Arracher les plants très atteints et traiter tout le champ aujourd'hui.",
+    "bio": [
+      "Arracher et brûler immédiatement les plants très atteints",
+      "Retirer les feuilles tachées sur les autres plants",
+      "Bouillie bordelaise (cuivre autorisé en agriculture biologique)"
+    ],
+    "chimique": [
+      "Mancozèbe en préventif",
+      "Métalaxyl associé au mancozèbe en curatif au début de l'attaque",
+      "Produit à base de cuivre",
+      "Renouveler après une forte pluie"
+    ],
+    "prevention": [
+      "Éviter de planter dans les zones basses et humides",
+      "Bien espacer les plants et tuteurer",
+      "Ne jamais arroser le feuillage",
+      "Traiter en préventif pendant la saison des pluies"
+    ]
+  },
+  "Tomato___Leaf_Mold": {
+    "nom": "Cladosporiose (moisissure des feuilles)",
+    "type": "Champignon (Passalora fulva)",
+    "gravite": "moyenne",
+    "symptomes": "Taches jaune pâle sur le dessus des feuilles, et en dessous un feutrage vert olive à brun. Les feuilles s'enroulent et sèchent. Fréquent dans les endroits chauds, humides et peu aérés.",
+    "urgence": "Retirer les feuilles atteintes et aérer : enlever les gourmands et les mauvaises herbes autour.",
+    "bio": [
+      "Supprimer les feuilles malades",
+      "Tailler les gourmands pour aérer le plant",
+      "Désherber autour des plants"
+    ],
+    "chimique": [
+      "Produit à base de cuivre",
+      "Mancozèbe",
+      "Chlorothalonil"
+    ],
+    "prevention": [
+      "Espacer davantage les plants",
+      "Éviter l'humidité stagnante (sous serre ou abri, bien ventiler)",
+      "Choisir des variétés résistantes si possible"
+    ]
+  },
+  "Tomato___Septoria_leaf_spot": {
+    "nom": "Septoriose",
+    "type": "Champignon (Septoria lycopersici)",
+    "gravite": "moyenne",
+    "symptomes": "Nombreuses petites taches rondes grises ou beiges, bordées de brun, avec de minuscules points noirs au centre. Elles commencent sur les feuilles du bas, qui jaunissent et tombent.",
+    "urgence": "Enlever les feuilles du bas atteintes et traiter pour protéger les feuilles saines.",
+    "bio": [
+      "Retirer et brûler les feuilles tachées",
+      "Pailler le sol",
+      "Arroser au pied"
+    ],
+    "chimique": [
+      "Produit à base de cuivre",
+      "Mancozèbe",
+      "Chlorothalonil"
+    ],
+    "prevention": [
+      "Rotation des cultures sur 2 à 3 ans",
+      "Détruire les résidus après récolte",
+      "Désherber : certaines mauvaises herbes gardent la maladie"
+    ]
+  },
+  "Tomato___Spider_mites Two-spotted_spider_mite": {
+    "nom": "Acariens (araignées rouges)",
+    "type": "Ravageur (Tetranychus)",
+    "gravite": "moyenne",
+    "symptomes": "Feuilles couvertes de petits points jaunes ou blancs, qui deviennent grisâtres ou bronzées puis sèchent. Fines toiles sous les feuilles. Très fréquent en saison sèche et chaude.",
+    "urgence": "Regarder sous les feuilles avec attention et traiter les foyers rapidement, surtout en saison sèche.",
+    "bio": [
+      "Pulvériser de l'eau sous les feuilles (les acariens n'aiment pas l'humidité)",
+      "Extrait d'huile ou de graines de neem",
+      "Savon noir dilué dans l'eau",
+      "Retirer les feuilles très atteintes"
+    ],
+    "chimique": [
+      "Acaricide à base d'abamectine",
+      "Soufre mouillable",
+      "Alterner les produits : les acariens deviennent vite résistants"
+    ],
+    "prevention": [
+      "Arroser régulièrement en saison sèche",
+      "Éviter les insecticides inutiles qui tuent les ennemis naturels des acariens",
+      "Désherber autour du champ"
+    ]
+  },
+  "Tomato___Target_Spot": {
+    "nom": "Corynesporiose (taches en cible)",
+    "type": "Champignon (Corynespora cassiicola)",
+    "gravite": "moyenne",
+    "symptomes": "Taches brunes rondes avec des anneaux et parfois un centre clair, sur les feuilles, les tiges et les fruits. Ressemble à l'alternariose. Favorisée par la chaleur et l'humidité.",
+    "urgence": "Retirer les feuilles atteintes et améliorer l'aération du champ.",
+    "bio": [
+      "Supprimer les feuilles malades",
+      "Tailler pour aérer",
+      "Pailler et arroser au pied"
+    ],
+    "chimique": [
+      "Chlorothalonil",
+      "Mancozèbe",
+      "Produit à base de cuivre"
+    ],
+    "prevention": [
+      "Rotation des cultures",
+      "Espacer les plants",
+      "Détruire les résidus après la récolte"
+    ]
+  },
+  "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+    "nom": "Virus de l'enroulement jaune (TYLCV)",
+    "type": "Virus transmis par la mouche blanche",
+    "gravite": "élevée",
+    "symptomes": "Jeunes feuilles petites, jaunes sur les bords et enroulées vers le haut. Le plant reste petit et produit peu ou pas de fruits. Présence de petites mouches blanches sous les feuilles.",
+    "urgence": "Aucun produit ne guérit un plant atteint de virus. Arracher et brûler les plants malades tout de suite pour protéger les autres, et lutter contre la mouche blanche.",
+    "bio": [
+      "Arracher et détruire les plants atteints",
+      "Pièges jaunes englués pour capturer les mouches blanches",
+      "Pulvériser de l'huile de neem contre la mouche blanche",
+      "Couvrir la pépinière avec un filet anti-insectes"
+    ],
+    "chimique": [
+      "Insecticide contre la mouche blanche (par exemple à base d'acétamipride ou de spirotétramate), seulement sur les plants encore sains",
+      "Le traitement protège les plants sains, il ne guérit pas les plants malades"
+    ],
+    "prevention": [
+      "Utiliser des variétés tolérantes au TYLCV",
+      "Produire les plants sous filet",
+      "Ne pas planter près d'un vieux champ de tomates malades",
+      "Laisser une période sans tomate dans la zone"
+    ]
+  },
+  "Tomato___Tomato_mosaic_virus": {
+    "nom": "Virus de la mosaïque",
+    "type": "Virus (ToMV)",
+    "gravite": "élevée",
+    "symptomes": "Feuilles marbrées de vert clair et vert foncé, parfois déformées ou en forme de fil. Plants moins vigoureux, fruits mal colorés.",
+    "urgence": "Aucun produit ne guérit un virus. Arracher et brûler les plants atteints, puis se laver les mains et désinfecter les outils.",
+    "bio": [
+      "Arracher et détruire les plants malades",
+      "Se laver les mains au savon avant de toucher les plants",
+      "Désinfecter les outils (eau de javel diluée)"
+    ],
+    "chimique": [
+      "Aucun traitement chimique contre ce virus"
+    ],
+    "prevention": [
+      "Semences saines et certifiées",
+      "Ne pas fumer ni toucher de tabac avant de travailler les plants (le virus se transmet par le tabac)",
+      "Variétés résistantes",
+      "Rotation des cultures"
+    ]
+  },
+  "Tomato___healthy": {
+    "nom": "Plante en bonne santé",
+    "type": "Aucun problème détecté",
+    "gravite": "aucune",
+    "symptomes": "La feuille ne montre pas de signe de maladie.",
+    "urgence": "Rien à faire d'urgent. Continuez à surveiller vos plants chaque semaine.",
+    "bio": [],
+    "chimique": [],
+    "prevention": [
+      "Surveiller les plants une fois par semaine, dessus et dessous des feuilles",
+      "Arroser au pied, de préférence le matin",
+      "Pailler le sol et apporter du compost",
+      "Pratiquer la rotation des cultures"
+    ]
+  }
+}

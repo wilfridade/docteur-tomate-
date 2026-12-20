@@ -1,0 +1,26 @@
+[
+  {
+    "nom": "Flétrissement bactérien",
+    "texte": "Le plant fane d'un coup pendant la journée alors que le sol est humide, et ne se redresse pas. Test : coupez la tige à la base et mettez-la dans un verre d'eau claire ; un filet blanchâtre qui sort de la tige confirme la maladie. Aucun traitement : arrachez et brûlez les plants, ne replantez pas de tomate, piment ou aubergine sur ce sol pendant 3 ans, utilisez des variétés tolérantes ou le greffage."
+  },
+  {
+    "nom": "Pourriture apicale (cul noir)",
+    "texte": "Tache noire, sèche et enfoncée au bout du fruit. Ce n'est pas une maladie mais un manque de calcium causé surtout par un arrosage irrégulier. Arrosez régulièrement, paillez le sol, apportez du calcium (chaux, cendre de bois, coquilles d'œufs broyées)."
+  },
+  {
+    "nom": "Tuta absoluta (mineuse de la tomate)",
+    "texte": "Galeries transparentes dans les feuilles, trous et galeries dans les fruits, chenilles vertes de moins d'un centimètre. Retirez et détruisez les feuilles et fruits minés, posez des pièges à phéromones, pulvérisez de l'huile de neem ou un produit à base de Bacillus thuringiensis. En cas de forte attaque, demandez conseil à un agent agricole pour un insecticide homologué."
+  },
+  {
+    "nom": "Nématodes à galles",
+    "texte": "Plants chétifs qui fanent aux heures chaudes ; en arrachant un plant, les racines sont couvertes de boules (galles). Faites une rotation avec le maïs ou la crotalaire, plantez des tagètes (œillets d'Inde), apportez beaucoup de matière organique, et ne replantez pas de tomate au même endroit."
+  },
+  {
+    "nom": "Mouches blanches",
+    "texte": "Petites mouches blanches qui s'envolent quand on secoue le plant. Elles affaiblissent les plants et transmettent le virus de l'enroulement jaune. Pièges jaunes englués, huile de neem, filet anti-insectes en pépinière."
+  },
+  {
+    "nom": "Pour bien utiliser les produits",
+    "texte": "Respectez toujours la dose écrite sur l'étiquette. Portez gants, masque, lunettes et manches longues. Ne traitez pas quand il y a du vent ou avant la pluie. Respectez le délai avant récolte indiqué sur l'étiquette. Gardez les produits hors de portée des enfants et ne réutilisez jamais les emballages vides."
+  }
+]

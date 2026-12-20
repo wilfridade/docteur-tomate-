@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.DocteurTomate" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/tomate</item>
+        <item name="colorPrimaryDark">@color/tomate_fonce</item>
+        <item name="colorAccent">@color/feuille</item>
+        <item name="android:windowBackground">@color/fond</item>
+        <item name="android:textColor">@color/texte</item>
+    </style>
+</resources>

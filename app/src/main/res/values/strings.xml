@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Docteur Tomate</string>
+    <string name="slogan">Photographiez une feuille de tomate, obtenez le diagnostic et le traitement. Fonctionne sans internet.</string>
+    <string name="prendre_photo">Prendre une photo</string>
+    <string name="galerie">Choisir dans la galerie</string>
+    <string name="guide">Guide des maladies</string>
+    <string name="conseils_titre">Pour un bon diagnostic</string>
+    <string name="conseils">• Photographiez UNE feuille malade, de près, bien nette.\n• À la lumière du jour, sans soleil direct ni ombre forte.\n• Posez la feuille sur votre main ou un fond uni.\n• Montrez bien les taches.</string>
+    <string name="avertissement">Le diagnostic par photo est une aide. En cas de doute, montrez la plante à un agent de vulgarisation agricole.</string>
+    <string name="analyse">Analyse en cours…</string>
+    <string name="partager">Partager le résultat</string>
+    <string name="nouvelle_photo">Nouvelle photo</string>
+    <string name="pas_de_camera">Aucune application appareil photo trouvée sur ce téléphone.</string>
+    <string name="erreur_image">Impossible de lire cette image. Essayez une autre photo.</string>
+</resources>

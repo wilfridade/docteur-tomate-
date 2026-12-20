@@ -1,0 +1,56 @@
+name: Entrainer le modele
+
+on:
+  workflow_dispatch:
+    inputs:
+      per_class:
+        description: "Nombre maximum de photos par maladie"
+        default: "700"
+
+permissions:
+  contents: write
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installer TensorFlow
+        run: pip install tensorflow-cpu==2.16.2 pillow numpy
+
+      - name: Telecharger les photos PlantVillage (tomate uniquement)
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/spMohanty/PlantVillage-Dataset.git pv
+          cd pv
+          git sparse-checkout set --no-cone '/raw/color/Tomato*'
+          ls raw/color
+          for d in raw/color/*/; do echo "$d: $(ls "$d" | wc -l)"; done
+
+      - name: Ajouter les photos locales (dossier photos/ du depot, si present)
+        run: |
+          if [ -d photos ]; then
+            for d in photos/*/; do
+              c=$(basename "$d")
+              mkdir -p "pv/raw/color/$c"
+              cp "$d"* "pv/raw/color/$c/" || true
+              echo "ajout $c : $(ls "$d" | wc -l)"
+            done
+          fi
+
+      - name: Entrainer
+        run: python training/train.py --data pv/raw/color --out sortie --per-class ${{ github.event.inputs.per_class || '700' }}
+
+      - name: Publier le modele dans la release "modele"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete modele --yes --cleanup-tag || true
+          gh release create modele sortie/model.tflite sortie/labels.txt sortie/metrics.json \
+            --title "Modele de reconnaissance" \
+            --notes "Precision sur les photos de validation : $(python -c "import json;print(round(json.load(open('sortie/metrics.json'))['val_accuracy']*100,1))") %"

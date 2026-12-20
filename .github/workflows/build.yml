@@ -1,0 +1,78 @@
+name: Fabriquer l'apk
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Entrainer le modele"]
+    types: [completed]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Recuperer le modele
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release download modele -p model.tflite -p labels.txt -D app/src/main/assets --clobber; then
+            echo "::error::Pas encore de modele. Lancez d'abord le workflow 'Entrainer le modele'."
+            exit 1
+          fi
+          ls -la app/src/main/assets
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Preparer la cle de signature
+        if: env.KEYSTORE_B64 != ''
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Construire
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+          VERSION_NAME: 1.0.${{ github.run_number }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_FILE" ]; then
+            gradle --no-daemon assembleRelease
+            cp app/build/outputs/apk/release/app-release.apk DocteurTomate.apk
+          else
+            gradle --no-daemon assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk DocteurTomate.apk
+          fi
+          ls -la DocteurTomate.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DocteurTomate-apk
+          path: DocteurTomate.apk
+
+      - name: Mettre l'apk en telechargement (release "apk")
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view apk >/dev/null 2>&1 || gh release create apk --title "Docteur Tomate - application Android" \
+            --notes "Telechargez DocteurTomate.apk ci-dessous et installez-le sur votre telephone Android."
+          gh release upload apk DocteurTomate.apk --clobber
+          gh release edit apk --notes "Version 1.0.${{ github.run_number }}. Telechargez DocteurTomate.apk ci-dessous et installez-le sur votre telephone Android (autorisez l'installation depuis des sources inconnues)."
