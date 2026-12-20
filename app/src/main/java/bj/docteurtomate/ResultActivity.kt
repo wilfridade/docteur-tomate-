@@ -66,8 +66,21 @@ class ResultActivity : AppCompatActivity() {
             scaleType = ImageView.ScaleType.CENTER_CROP
         }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(220)))
 
+        // Ce n'est pas une feuille de tomate
+        if (label == "Autre" && prob >= 0.5f) {
+            val c = box(R.color.alerte)
+            c.addView(text("Ce n'est pas une feuille de tomate", 22f, bold = true))
+            c.addSpaced(text(
+                "L'application ne reconnaît que les feuilles de tomate. Photographiez une seule feuille " +
+                    "de tomate, de près, à la lumière du jour, posée sur votre main ou un fond uni.", 15f
+            ), 8)
+            contenu.addSpaced(c)
+            addBottomButtons(null)
+            return
+        }
+
         // Résultat incertain : on ne donne pas de traitement au hasard
-        if (prob < 0.5f || fiche == null) {
+        if (prob < 0.6f || fiche == null) {
             val c = box(R.color.alerte)
             c.addView(text("Résultat incertain", 22f, bold = true))
             c.addSpaced(text(

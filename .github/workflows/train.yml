@@ -32,6 +32,30 @@ jobs:
           ls raw/color
           for d in raw/color/*/; do echo "$d: $(ls "$d" | wc -l)"; done
 
+      - name: Construire la classe "Autre" (ce qui n'est pas une feuille de tomate)
+        run: |
+          # Feuilles d'autres plantes (PlantVillage), sauf pomme de terre et poivron, trop proches de la tomate
+          cd pv
+          git sparse-checkout add '/raw/color/Apple*' '/raw/color/Blueberry*' '/raw/color/Cherry*' '/raw/color/Corn*' \
+            '/raw/color/Grape*' '/raw/color/Orange*' '/raw/color/Peach*' '/raw/color/Raspberry*' \
+            '/raw/color/Soybean*' '/raw/color/Squash*' '/raw/color/Strawberry*'
+          cd ..
+          mkdir -p autres_plantes
+          for d in pv/raw/color/*/; do case "$(basename "$d")" in Tomato*) ;; *) mv "$d" autres_plantes/ ;; esac; done
+          # Fruits et legumes (Fruits-360), dont la banane
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/Horea94/Fruit-Images-Dataset.git fruits
+          cd fruits
+          git sparse-checkout set --no-cone '/Training/Banana*' '/Training/Mango*' '/Training/Papaya*' '/Training/Avocado*' \
+            '/Training/Apple Red 1/' '/Training/Apple Golden 1/' '/Training/Pear/' '/Training/Lemon/' '/Training/Orange/' \
+            '/Training/Pineapple/' '/Training/Cocos/' '/Training/Guava/' '/Training/Eggplant/' '/Training/Pepper*' \
+            '/Training/Potato*' '/Training/Onion*' '/Training/Corn*' '/Training/Ginger Root/' '/Training/Passion Fruit/' \
+            '/Training/Tomato*' '/Training/Kiwi/' '/Training/Limes/' '/Training/Watermelon/' '/Training/Cucumber*'
+          cd ..
+          # Objets du quotidien (Imagenette)
+          curl -sL https://s3.amazonaws.com/fast-ai-imageclas/imagenette2-160.tgz | tar xz
+          python training/build_autre.py pv/raw/color/Autre autres_plantes:50 fruits/Training:22 imagenette2-160/train:70
+          ls pv/raw/color
+
       - name: Ajouter les photos locales (dossier photos/ du depot, si present)
         run: |
           if [ -d photos ]; then

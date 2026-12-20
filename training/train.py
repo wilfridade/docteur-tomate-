@@ -20,7 +20,7 @@ AUTOTUNE = tf.data.AUTOTUNE
 EXT = (".jpg", ".jpeg", ".png", ".JPG", ".JPEG", ".PNG")
 
 
-def make_subset(src, dst, per_class, seed):
+def make_subset(src, dst, per_class, seed, autre_max):
     """Copie au plus per_class images par classe dans dst (équilibre les classes)."""
     rng = random.Random(seed)
     if os.path.exists(dst):
@@ -29,10 +29,11 @@ def make_subset(src, dst, per_class, seed):
     for c in classes:
         files = sorted(f for f in os.listdir(os.path.join(src, c)) if f.endswith(EXT))
         rng.shuffle(files)
+        n = autre_max if c == "Autre" else per_class
         os.makedirs(os.path.join(dst, c))
-        for f in files[:per_class]:
+        for f in files[:n]:
             shutil.copy(os.path.join(src, c, f), os.path.join(dst, c, f))
-        print(f"{c}: {min(len(files), per_class)} images (sur {len(files)})")
+        print(f"{c}: {min(len(files), n)} images (sur {len(files)})")
     return classes
 
 
@@ -71,6 +72,7 @@ def main():
     ap.add_argument("--data", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--per-class", type=int, default=700)
+    ap.add_argument("--autre-max", type=int, default=2400, help="images max pour la classe Autre")
     ap.add_argument("--epochs", type=int, default=8)
     ap.add_argument("--fine-epochs", type=int, default=8)
     ap.add_argument("--weights", default="imagenet", help="imagenet, ou none pour un test")
@@ -79,7 +81,7 @@ def main():
 
     os.makedirs(a.out, exist_ok=True)
     subset = os.path.join(a.out, "_subset")
-    classes = make_subset(a.data, subset, a.per_class, a.seed)
+    classes = make_subset(a.data, subset, a.per_class, a.seed, a.autre_max)
 
     kw = dict(image_size=(IMG, IMG), batch_size=32, seed=a.seed, validation_split=0.15,
               label_mode="int", class_names=classes)
