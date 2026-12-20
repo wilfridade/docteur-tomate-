@@ -72,7 +72,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--per-class", type=int, default=700)
     ap.add_argument("--epochs", type=int, default=6)
-    ap.add_argument("--fine-epochs", type=int, default=4)
+    ap.add_argument("--fine-epochs", type=int, default=6)
     ap.add_argument("--weights", default="imagenet", help="imagenet, ou none pour un test")
     ap.add_argument("--seed", type=int, default=42)
     a = ap.parse_args()
@@ -98,7 +98,7 @@ def main():
         base.trainable = True
         for layer in base.layers[:-30]:
             layer.trainable = False
-        model.compile(optimizer=tf.keras.optimizers.Adam(1e-5), loss="sparse_categorical_crossentropy", metrics=["accuracy"])
+        model.compile(optimizer=tf.keras.optimizers.Adam(5e-5), loss="sparse_categorical_crossentropy", metrics=["accuracy"])
         model.fit(train, validation_data=val, epochs=a.fine_epochs)
 
     # Évaluation par classe
@@ -113,7 +113,11 @@ def main():
                "images_validation": int(len(y_true))}
     print(json.dumps(metrics, indent=2, ensure_ascii=False))
 
-    conv = tf.lite.TFLiteConverter.from_keras_model(model)
+    # Sauvegarde, puis conversion via SavedModel (contourne un bug de from_keras_model avec Keras 3)
+    model.save(os.path.join(a.out, "model.keras"))
+    saved = os.path.join(a.out, "_saved")
+    model.export(saved)
+    conv = tf.lite.TFLiteConverter.from_saved_model(saved)
     conv.optimizations = [tf.lite.Optimize.DEFAULT]
     tfl = conv.convert()
     with open(os.path.join(a.out, "model.tflite"), "wb") as f:
@@ -136,6 +140,7 @@ def main():
           "même classe que Keras :", int(np.argmax(p_lite)) == int(np.argmax(p_keras)))
     print(f"Taille du modèle : {len(tfl) / 1e6:.1f} Mo")
     shutil.rmtree(subset)
+    shutil.rmtree(saved)
 
 
 if __name__ == "__main__":

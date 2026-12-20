@@ -46,6 +46,13 @@ jobs:
       - name: Entrainer
         run: python training/train.py --data pv/raw/color --out sortie --per-class ${{ github.event.inputs.per_class || '700' }}
 
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: modele-sortie
+          path: sortie/
+          if-no-files-found: ignore
+
       - name: Publier le modele dans la release "modele"
         env:
           GH_TOKEN: ${{ github.token }}
